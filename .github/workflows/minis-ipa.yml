@@ -30,7 +30,7 @@ jobs:
 
       - name: Require arm64
         run: |
-          uname -m
+          uname -m | tee -a "$GITHUB_WORKSPACE/ci.log"
           test "$(uname -m)" = arm64
           ls /Applications | grep -i xcode || true
 
