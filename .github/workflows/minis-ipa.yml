@@ -28,6 +28,12 @@ jobs:
         with:
           go-version: '1.25'
 
+      - name: Select Xcode 26.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.2.app
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
       - name: Build
         working-directory: Minis
         run: |
@@ -41,8 +47,8 @@ jobs:
           ls /Applications | grep -i xcode || true
           go version
           echo "=== install tools ==="
-          export PATH="/usr/local/bin:/usr/local/opt/llvm/bin:/opt/homebrew/bin:/opt/homebrew/opt/llvm/bin:$PATH"
-          brew install ninja llvm libarchive pkg-config meson
+          export PATH="/usr/local/bin:/usr/local/opt/llvm/bin:/usr/local/opt/lld/bin:/opt/homebrew/bin:/opt/homebrew/opt/llvm/bin:/opt/homebrew/opt/lld/bin:$PATH"
+          brew install ninja llvm lld libarchive pkg-config meson
           command -v meson ninja clang go
           echo "=== deps: lame ==="
           cp src/ios/Configs/ProviderCustomization.xcconfig.example src/ios/Configs/ProviderCustomization.xcconfig
