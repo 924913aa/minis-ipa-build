@@ -42,9 +42,7 @@ jobs:
           go version
           echo "=== install tools ==="
           export PATH="/usr/local/bin:/usr/local/opt/llvm/bin:/opt/homebrew/bin:/opt/homebrew/opt/llvm/bin:$PATH"
-          brew install ninja llvm libarchive pkg-config
-          python3 -m pip install --user meson
-          export PATH="$(python3 -m site --user-base)/bin:$PATH"
+          brew install ninja llvm libarchive pkg-config meson
           command -v meson ninja clang go
           echo "=== deps: lame ==="
           cp src/ios/Configs/ProviderCustomization.xcconfig.example src/ios/Configs/ProviderCustomization.xcconfig
